@@ -14,6 +14,8 @@ export type Pub = {
   tags?: string[];
   abstract?: string;
   bibtex?: string;
+  /** News coverage of the paper, shown as "Press: <label>" links. */
+  press?: { label: string; url: string }[];
 };
 
 // Matches the site owner's name as it appears across journals ("Benjamin J. Brown", "B. Brown", "B. J. Brown").
@@ -51,7 +53,7 @@ export default function PublicationItem({ p }: { p: Pub }) {
         </p>
       )}
 
-      <CitationButtons doi={p.doi} pdf={p.url_pdf} bibtex={p.bibtex} />
+      <CitationButtons doi={p.doi} pdf={p.url_pdf} bibtex={p.bibtex} press={p.press} />
     </article>
   );
 }

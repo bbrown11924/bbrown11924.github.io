@@ -9,8 +9,9 @@ function copy(text: string) {
 export default function CitationButtons({
   doi,
   pdf,
-  bibtex
-}: { doi?: string; pdf?: string; bibtex?: string }) {
+  bibtex,
+  press
+}: { doi?: string; pdf?: string; bibtex?: string; press?: { label: string; url: string }[] }) {
   const [copied, setCopied] = useState(false);
 
   return (
@@ -37,6 +38,11 @@ export default function CitationButtons({
           {copied ? "Copied BibTeX ✓" : "Copy BibTeX"}
         </button>
       )}
+      {press?.map((item) => (
+        <a key={item.url} className="underline" href={item.url} target="_blank" rel="noreferrer">
+          Press: {item.label}
+        </a>
+      ))}
     </div>
   );
 }

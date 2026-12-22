@@ -15,6 +15,9 @@ entry is one object in a JSON array.
 - [`data/publications.json`](data/publications.json) — add a new paper by
   copying an existing entry and editing the fields (`title`, `authors`,
   `venue`, `year`, `doi`, `url_pdf`, `tags`, `abstract`, `bibtex`, ...).
+  For news coverage, add an optional `press` list, e.g.
+  `"press": [{ "label": "News from Brown", "url": "https://..." }]` — each
+  one shows as a "Press: ..." link next to DOI and PDF.
 - [`data/talks.json`](data/talks.json) — same idea for talks/posters
   (`title`, `type`, `event`, `location`, `date` as `YYYY`, `YYYY-MM`, or
   `YYYY-MM-DD` — whatever precision you actually know, `slides_url`,
