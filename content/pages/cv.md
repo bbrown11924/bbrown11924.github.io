@@ -21,11 +21,6 @@ pdfUrl: /Benjamin_J_Brown_CV.pdf
 See the [Publications](/publications) page for the full list with abstracts
 and citations.
 
-## Manuscripts in Preparation / Under Review
-
-- L. K. Mitchell, B. J. Brown, and G. Xiao, "Electrical imaging of nanoscale pinning landscapes using magnetic vortex cores." Submitted to *Nature Communications*, 2026.
-- B. J. Brown, L. K. Mitchell, H. Wu, and G. Xiao, "Scaling laws governing intrinsic detectability in vortex magnetic tunnel junctions." Submitted to *npj Spintronics*, 2026.
-
 ## Conferences & Talks
 
 See the [Talks](/talks) page for the full list of presentations.

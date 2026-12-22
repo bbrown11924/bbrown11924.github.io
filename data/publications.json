@@ -145,5 +145,38 @@
     "tags": ["MTJ", "Noise", "Random telegraph noise", "Reliability"],
     "abstract": "For magnetic tunnel junction (MTJ) sensors used in long-term operation, the noise profile must remain stable under voltage bias. Low-frequency 1/f noise in MTJs is often measured over a limited time window and can contain a Lorentzian component from random telegraph noise. Here, we continuously tracked the noise spectra of single micrometer-scale MgO-based MTJs for 100–500 h under DC bias at room temperature and zero applied field. The spectra show a smooth 1/f^β background, but the Lorentzian component is intermittent: it can appear, disappear, and drift in corner frequency under the same bias condition. In the devices studied, this contribution raises the local noise power spectral density by up to η_max ≈ 6.0 and is present for 3.6%–71% of the measurement record. Resistance–field measurements on one junction show no irreversible change in magnetic response across a Lorentzian-active period. These results reveal reversible, time-dependent Lorentzian-noise states under electrical stress, which may originate from barrier defect dynamics or magnetic configurational fluctuations. Consequently, single-shot spectra are insufficient to capture the intermittent noise states that govern long-term MTJ performance.",
     "bibtex": "@article{Wu2026LorentzianNoise, title={Intermittent Lorentzian noise in magnetic tunnel junctions under voltage-bias stress}, author={Wu, Haoyu and Brown, Benjamin J. and Xiao, Gang}, journal={Journal of Applied Physics}, volume={140}, number={13}, pages={134503}, year={2026}, doi={10.1063/5.0354346}}"
+  },
+  {
+    "title": "Scaling laws governing intrinsic detectability in vortex magnetic tunnel junctions",
+    "authors": [
+      "Benjamin J. Brown",
+      "Liam K. Mitchell",
+      "Haoyu Wu",
+      "Gang Xiao"
+    ],
+    "venue": "npj Spintronics",
+    "year": 2026,
+    "doi": "10.1038/s44306-026-00175-7",
+    "url_pdf": "https://www.nature.com/articles/s44306-026-00175-7.pdf",
+    "open_access": true,
+    "tags": ["MTJ", "Vortex state", "Magnetic sensing", "Noise"],
+    "abstract": "The geometric-scaling laws governing the intrinsic detectability of vortex magnetic tunnel junctions (MTJs) have not been systematically demonstrated because annealing-induced magnetic anisotropy limits the stability of large vortex states. Here, we overcome this limitation using a CoFeSiB-based composite free layer and a two-step orthogonal magnetic anneal, extending the vortex regime to diameters (d) of 100 μm. Measurements of d = 5–100 μm MTJs are consistent with a vortex state and establish that normalized low-frequency voltage noise decreases as 1/d while low-field sensitivity increases linearly with d, yielding detectabilities that scale inversely with magnetic free-layer area. Comparison with reported single-domain MTJs suggests a distinct scaling regime in which vortex MTJs exhibit superior detectability with increasing size. At d = 100 μm, these results imply a single-device detectability of ~3 nT Hz^(-1/2) at 1 Hz. These scaling laws provide a predictive framework for designing ultrasensitive vortex-based spintronic sensors.",
+    "bibtex": "@article{Brown2026VortexScaling, title={Scaling laws governing intrinsic detectability in vortex magnetic tunnel junctions}, author={Brown, Benjamin J. and Mitchell, Liam K. and Wu, Haoyu and Xiao, Gang}, journal={npj Spintronics}, year={2026}, doi={10.1038/s44306-026-00175-7}}"
+  },
+  {
+    "title": "Electrical imaging of buried pinning landscapes using magnetic vortex cores",
+    "authors": [
+      "Liam K. Mitchell",
+      "Benjamin J. Brown",
+      "Gang Xiao"
+    ],
+    "venue": "npj Spintronics",
+    "year": 2026,
+    "doi": "10.1038/s44306-026-00165-9",
+    "url_pdf": "https://www.nature.com/articles/s44306-026-00165-9.pdf",
+    "open_access": true,
+    "tags": ["MTJ", "Vortex state", "Magnetic pinning", "Cryogenics"],
+    "abstract": "Magnetic pinning governs spin texture dynamics and ultimately limits spintronic performance, yet measurements of pinning landscapes within buried layers remain challenging. Here we demonstrate all-electrical imaging of the pinning landscape in the free layer of a magnetic tunnel junction (MTJ) using a topologically stabilized vortex core as an embedded probe. In-plane fields translate the vortex core while spin-dependent tunneling tracks its position, resolving depinning events that evolve from 300 to 10 K with progressively stronger confinement in reconstructed pinning potentials. Applying two-dimensional scans with nanometer-scale sampling, we reveal correlated pinning networks extending tens to hundreds of nanometers, attributed to vortex-core interactions with grain boundaries. Lastly, engineering defects into the MTJ produces corresponding features in pinning maps, enabling a link between designed disorder and quantitative energy landscapes. These results establish magnetic vortex cores as electrically addressable probes of disorder and provide a sensitive approach for investigating pinning in an operational spintronic device.",
+    "bibtex": "@article{Mitchell2026PinningLandscapes, title={Electrical imaging of buried pinning landscapes using magnetic vortex cores}, author={Mitchell, Liam K. and Brown, Benjamin J. and Xiao, Gang}, journal={npj Spintronics}, volume={4}, number={1}, pages={50}, year={2026}, doi={10.1038/s44306-026-00165-9}}"
   }
 ]
