@@ -22,6 +22,19 @@ MTJs, whose diameters are limited to about 5 μm — while keeping a
 non-hysteretic response
 ([*Phys. Rev. Applied*, 2025](https://doi.org/10.1103/41by-5p3c)).
 
+I have since extended the vortex regime to 100 μm and measured how these
+sensors scale. Sensitivity grows linearly with diameter while normalized
+low-frequency noise falls as its inverse, so the smallest detectable field
+scales inversely with the free layer's area. At 100 μm, that implies a
+single-device detectability of about 3 nT/√Hz at 1 Hz
+([*npj Spintronics*, 2026](https://doi.org/10.1038/s44306-026-00175-7)).
+
+The vortex core is also a useful probe in its own right. In work led by Liam
+K. Mitchell, we steered it across a working MTJ to map the magnetic pinning
+landscape buried inside, using only electrical measurements
+([*npj Spintronics*, 2026](https://doi.org/10.1038/s44306-026-00165-9);
+[News from Brown](https://www.brown.edu/news/2026-12-22/magnetic-tunnel-junction-vortex)).
+
 I've also revisited how MTJ sensitivity is measured in the first place. By
 adapting the Jiles–Atherton model to junction conductance, I separated
 reversible from irreversible magnetization processes down to the nanotesla
