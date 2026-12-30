@@ -1896,7 +1896,8 @@
     "type": "National Historical Park",
     "state": "Maryland, Virginia, West Virginia",
     "region": "Mid-Atlantic",
-    "visited": false,
+    "visited": true,
+    "dateVisited": "2026-12-29",
     "lat": 39.3228,
     "lon": -77.7297
   },
