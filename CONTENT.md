@@ -36,6 +36,9 @@ entry is one object in a JSON array.
   - `name`, `category` (one of the 7 section names — must match one in
     `CATEGORY_ORDER` in `app/parks/page.tsx` to appear), `type` (a more
     specific label, e.g. "National Historic Site"), `state`, `region`.
+    The page's "Sort by" menu groups by `category`, `region` or `state`; for
+    more than one state or region, separate them with a comma and a space
+    ("Maryland, Virginia") and the unit is listed under each.
   - `lat`/`lon` — **optional**. Only units with both show a pin on the map;
     every unit shows in its category's list below regardless. To add a pin,
     look up the coordinates on the unit's NPS.gov page or Wikipedia.

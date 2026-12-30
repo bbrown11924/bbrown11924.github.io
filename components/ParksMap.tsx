@@ -44,11 +44,15 @@ export default function ParksMap({
   units: MappableUnit[];
   categoryOrder: string[];
 }) {
-  const [enabled, setEnabled] = useState<Set<string>>(() => new Set(["National Park"]));
+  const [enabled, setEnabled] = useState<Set<string>>(() => new Set(categoryOrder));
   const [hovered, setHovered] = useState<string | null>(null);
 
   const visible = useMemo(
-    () => units.filter((u) => enabled.has(u.category)),
+    // Visited last, so their filled pins draw on top where pins overlap.
+    () =>
+      units
+        .filter((u) => enabled.has(u.category))
+        .sort((a, b) => Number(a.visited) - Number(b.visited)),
     [units, enabled]
   );
 

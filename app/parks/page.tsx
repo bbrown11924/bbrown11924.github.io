@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import ParksList from "@/components/ParksList";
 import unitsRaw from "@/data/nps-units.json";
 
 export const metadata: Metadata = { title: "National Parks" };
@@ -27,7 +28,7 @@ type Unit = {
   lon?: number;
 };
 
-// Order both the map's toggle row and the sections below follow.
+// Order both the map's toggle row and the list's sections (sorted by type) follow.
 const CATEGORY_ORDER = [
   "National Park",
   "Historic Site/Park",
@@ -37,16 +38,6 @@ const CATEGORY_ORDER = [
   "Seashore/Lakeshore",
   "Trail/River/Other",
 ];
-
-function formatDate(iso?: string) {
-  if (!iso) return null;
-  const [year, month, day] = iso.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
 
 export default function ParksPage() {
   const units = unitsRaw as Unit[];
@@ -73,50 +64,14 @@ export default function ParksPage() {
 
       <div className="space-y-2">
         <p className="text-xs text-gray-500">
-          Click a category below to show it on the map. Only units with known
+          Click a category below to show or hide it on the map. Only units with known
           coordinates can be pinned — every unit, mappable or not, is listed
           further down.
         </p>
         <ParksMap units={mappable} categoryOrder={CATEGORY_ORDER} />
       </div>
 
-      {CATEGORY_ORDER.map((category) => {
-        const inCategory = units.filter((u) => u.category === category);
-        if (inCategory.length === 0) return null;
-        const visitedInCategory = inCategory.filter((u) => u.visited).length;
-        const sorted = inCategory.slice().sort((a, b) => a.name.localeCompare(b.name));
-
-        return (
-          <div key={category} className="space-y-2">
-            <h2 className="flex items-baseline gap-2 border-b pb-1 text-lg font-semibold">
-              {category}
-              <span className="text-sm font-normal text-gray-500">
-                {visitedInCategory} of {inCategory.length} visited
-              </span>
-            </h2>
-            <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-              {sorted.map((u) => {
-                const date = formatDate(u.dateVisited);
-                return (
-                  <div key={u.name} className="flex items-baseline gap-2 text-sm">
-                    <span
-                      className={u.visited ? "text-green-600" : "text-gray-300"}
-                      aria-hidden
-                    >
-                      ●
-                    </span>
-                    <span className={u.visited ? "" : "text-gray-500"}>{u.name}</span>
-                    <span className="text-xs text-gray-400">
-                      {u.state}
-                      {date ? ` · ${date}` : ""}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
+      <ParksList units={units} categoryOrder={CATEGORY_ORDER} />
     </section>
   );
 }
