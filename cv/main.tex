@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{moderncv}
+
+% ----------------------------
+% Bibliography setup
+% ----------------------------
+% Entries print in the order they appear in publications.bib (kept newest first)
+\usepackage[backend=biber,style=numeric,sorting=none,maxnames=99,minnames=99,defernumbers=true]{biblatex}
+\addbibresource{publications.bib}
+
+\usepackage{etoolbox}
+
+% "A, B and C" (no serial comma)
+\AtBeginBibliography{\renewcommand*{\finalnamedelim}{\addspace\bibstring{and}\space}}
+
+% ---- Bold my own name in every author list ----
+\newtoggle{myname}
+\DeclareNameFormat{given-family}{%
+  \ifdefstring{\namepartfamily}{Brown}{\toggletrue{myname}}{\togglefalse{myname}}%
+  \usebibmacro{name:given-family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}%
+  \usebibmacro{name:andothers}}
+\renewcommand*{\mkbibnamegiven}[1]{\iftoggle{myname}{\textbf{#1}}{#1}}
+\renewcommand*{\mkbibnamefamily}[1]{\iftoggle{myname}{\textbf{#1}}{#1}}
+
+% ---- Shared pieces ----
+\newbibmacro{doi+url}{%
+  \iffieldundef{doi}
+    {\iffieldundef{url}{}{\href{\thefield{url}}{\nolinkurl{URL}}}}
+    {\href{https://doi.org/\thefield{doi}}{\nolinkurl{doi:\thefield{doi}}}}}
+
+\newbibmacro{cvtitle}{\printfield{title}}
+\DeclareFieldFormat{pages}{#1}          % no "p." before article numbers
+
+% ---- Journal articles:  Authors, "Title", Journal Vol, Page (Year). doi ----
+\DeclareBibliographyDriver{article}{%
+  \printnames{author}%
+  \setunit{\addcomma\space}\usebibmacro{cvtitle}%
+  \setunit{\addcomma\space}\printfield{journaltitle}%
+  \iffieldundef{volume}{}{\setunit{\addspace}\printtext{\mkbibbold{\printfield{volume}}}}%
+  \setunit{\addcomma\space}\printfield{pages}%
+  \setunit{\addspace}\printtext[parens]{\printfield{year}}%
+  \addperiod\space\usebibmacro{doi+url}%
+  \finentry}
+
+% ---- Accepted / submitted:  Authors, "Title", Accepted at Journal (Year). ----
+\DeclareBibliographyDriver{unpublished}{%
+  \printnames{author}%
+  \setunit{\addcomma\space}\usebibmacro{cvtitle}%
+  \setunit{\addcomma\space}\printfield{note}%
+  \setunit{\addspace}\printtext[parens]{\printfield{year}}%
+  \addperiod\finentry}
+
+% ---- Talks:  Authors, "Title", Meeting, Location (Year). Oral presentation. ----
+\DeclareBibliographyDriver{inproceedings}{%
+  \printnames{author}%
+  \setunit{\addcomma\space}\usebibmacro{cvtitle}%
+  \setunit{\addcomma\space}\printfield{booktitle}%
+  \setunit{\addcomma\space}\printfield{venue}%
+  \setunit{\addspace}\printtext[parens]{\printfield{year}}%
+  \setunit{\addperiod\space}\printfield{note}%
+  \addperiod\finentry}
+
+% ---- Patents:  Inventors, Title, U.S. Provisional ... No. X, filed Date. ----
+\DeclareBibliographyDriver{misc}{%
+  \printnames{author}%
+  \setunit{\addcomma\space}\printfield{title}%
+  \setunit{\addcomma\space}\printfield{howpublished}%
+  \setunit{\addcomma\space}\printfield{note}%
+  \addperiod\finentry}
+
+% Layout
+\setlength\bibhang{2em}
+\setlength\bibitemsep{0.8em}
+\setlength\labelwidth{1.5em}
+\setlength\labelsep{0.5em}
+\AtBeginBibliography{\small\raggedright\setlength{\leftskip}{5em}}
+
+% ----------------------------
+% ModernCV styling
+% ----------------------------
+\moderncvstyle{classic}
+\moderncvcolor{black}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.85]{geometry}
+\setlength{\hintscolumnwidth}{2.6cm}
+
+% ----------------------------
+% Personal information
+% ----------------------------
+\name{Benjamin J.}{Brown}
+\address{Department of Physics, Brown University}{Providence, RI}
+\email{benjamin\_brown1@brown.edu}
+\social[orcid]{0000-0001-6347-9598}
+
+% ----------------------------
+% Begin Document
+% ----------------------------
+\begin{document}
+
+\makecvtitle
+
+\section{Education}
+\cventry{2022--Present}{Ph.D. in Physics}{Brown University}{}{}{\textit{Advisor: Prof. Gang Xiao}\\Researching magnetic tunnel junctions for ultrasensitive applications.}
+\cventry{2022--2024}{Sc.M. in Physics}{Brown University}{}{}{}
+\cventry{2018--2022}{B.Sc. in Physics}{University of Maryland, Baltimore County}{}{}{}
+\cventry{2018--2022}{B.Sc. in Computer Science}{University of Maryland, Baltimore County}{}{}{}
+
+\section{Awards}
+\cvitem{2025}{IOP Publishing Outstanding Reviewer Award}
+\cvitem{2025}{Forrest Award for Excellent Work Related to Experimental Apparatus}
+\cvitem{2020}{The Donald N. Langenberg Undergraduate Research Award in Physics}
+
+\section{Publications}
+\begin{refsection}
+    \nocite{*}
+    \printbibliography[heading=none, type=article, resetnumbers=true]
+\end{refsection}
+
+% Uncomment when publications.bib has @unpublished entries
+% \section{Accepted \& Under Review}
+% \begin{refsection}
+%     \nocite{*}
+%     \printbibliography[heading=none, type=unpublished, resetnumbers=true]
+% \end{refsection}
+
+\section{Conferences \& Talks}
+\begin{refsection}
+    \nocite{*}
+    \printbibliography[heading=none, type=inproceedings, resetnumbers=true]
+\end{refsection}
+
+\section{Patents}
+\begin{refsection}
+    \nocite{*}
+    \printbibliography[heading=none, type=misc, keyword={patent}, resetnumbers=true]
+\end{refsection}
+
+\end{document}

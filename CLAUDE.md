@@ -72,6 +72,26 @@ NavBar itself.
 A brand-new, structurally different page is just `app/<route>/page.tsx` —
 nothing about the framework forces pages to share a layout.
 
+## Keep the CV in sync with papers
+
+The downloadable CV is built from LaTeX in `cv/` (`main.tex` +
+`publications.bib`) and committed as `public/Benjamin_J_Brown_CV.pdf`.
+The user always wants it updated along with papers: whenever
+`data/publications.json` changes, make the matching change in
+`cv/publications.bib` (newest first), rebuild, look at the rendered PDF,
+and commit the source and PDF together. Do the same for talks, awards and
+patents. Neither the deploy workflow nor `npm run build` rebuilds the CV.
+
+```bash
+cd cv && latexmk -pdf -outdir=build main.tex   # cv/build/ is gitignored
+cp build/main.pdf ../public/Benjamin_J_Brown_CV.pdf
+```
+
+If LaTeX is missing (e.g. a fresh cloud session), on Debian/Ubuntu:
+`apt-get update && apt-get install -y --no-install-recommends latexmk biber
+texlive-latex-recommended texlive-latex-extra texlive-bibtex-extra
+texlive-fonts-recommended texlive-fonts-extra cm-super`
+
 ## Interactive figures are physically/mathematically derived, not decorative
 
 This is the strongest convention in the codebase and should be followed for

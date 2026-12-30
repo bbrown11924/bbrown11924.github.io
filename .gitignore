@@ -5,6 +5,9 @@
 /.next
 /out
 
+# LaTeX build output
+/cv/build
+
 # misc
 .DS_Store
 *.pem

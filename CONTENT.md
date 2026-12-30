@@ -73,6 +73,20 @@ body text.
 - [`content/pages/contact.md`](content/pages/contact.md) — the blurb above
   your contact links.
 
+The downloadable CV PDF is separate from `cv.md`. Its LaTeX source is in
+[`cv/`](cv/): papers, talks and patents are in `cv/publications.bib`, and
+education and awards are in `cv/main.tex`. After editing, rebuild it and
+replace the PDF the site serves:
+
+```bash
+cd cv
+latexmk -pdf -outdir=build main.tex
+cp build/main.pdf ../public/Benjamin_J_Brown_CV.pdf
+```
+
+When you add a paper to `data/publications.json`, add it to
+`cv/publications.bib` too.
+
 ## 3. Collections of similar pages → Markdown files in `content/<name>/`
 
 Use this when you have several similar items that each deserve their own
