@@ -18,6 +18,10 @@ entry is one object in a JSON array.
   For news coverage, add an optional `press` list, e.g.
   `"press": [{ "label": "News from Brown", "url": "https://..." }]` — each
   one shows as a "Press: ..." link next to DOI and PDF.
+  Backup copies of the paper PDFs live in [`papers/`](papers/), named
+  `<year>-<journal>-<article id>.pdf`. The site doesn't link to them; `url_pdf`
+  still points at the publisher or lab copy. This repo is public, so check a
+  paper's license before adding its PDF.
 - [`data/talks.json`](data/talks.json) — same idea for talks/posters
   (`title`, `type`, `event`, `location`, `date` as `YYYY`, `YYYY-MM`, or
   `YYYY-MM-DD` — whatever precision you actually know, `slides_url`,
