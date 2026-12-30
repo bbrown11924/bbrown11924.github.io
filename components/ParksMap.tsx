@@ -1,7 +1,8 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
 import statesTopo from "us-atlas/states-10m.json";
+import { formatDate } from "@/lib/dates";
 
 export type MappableUnit = {
   name: string;
@@ -10,7 +11,12 @@ export type MappableUnit = {
   lat: number;
   lon: number;
   visited: boolean;
+  dateVisited?: string;
 };
+
+// How far from a pin (in screen pixels) a click or tap still selects it. Pins
+// are only a few pixels wide on a phone.
+const HIT_RADIUS = 18;
 
 const CATEGORY_COLOR: Record<string, string> = {
   "National Park": "#16a34a",
@@ -46,6 +52,10 @@ export default function ParksMap({
 }) {
   const [enabled, setEnabled] = useState<Set<string>>(() => new Set(categoryOrder));
   const [hovered, setHovered] = useState<string | null>(null);
+  // The clicked pin, with its position as a fraction of the map's size so the
+  // popup stays attached when the map resizes.
+  const [selected, setSelected] = useState<{ name: string; x: number; y: number } | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
 
   const visible = useMemo(
     // Visited last, so their filled pins draw on top where pins overlap.
@@ -55,6 +65,54 @@ export default function ParksMap({
         .sort((a, b) => Number(a.visited) - Number(b.visited)),
     [units, enabled]
   );
+
+  const popup = selected && visible.find((u) => u.name === selected.name);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!mapRef.current?.contains(e.target as Node)) setSelected(null);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selected]);
+
+  function select(pin: Element) {
+    const map = mapRef.current!.getBoundingClientRect();
+    const box = pin.getBoundingClientRect();
+    setSelected({
+      name: pin.getAttribute("data-unit")!,
+      x: (box.left + box.width / 2 - map.left) / map.width,
+      y: (box.top + box.height / 2 - map.top) / map.height,
+    });
+  }
+
+  // Select the pin nearest the click, or close the popup if none is close.
+  function handleMapClick(e: React.MouseEvent) {
+    let nearest: Element | null = null;
+    let best = HIT_RADIUS;
+    mapRef.current!.querySelectorAll("[data-unit]").forEach((pin) => {
+      const box = pin.getBoundingClientRect();
+      const distance = Math.hypot(
+        box.left + box.width / 2 - e.clientX,
+        box.top + box.height / 2 - e.clientY
+      );
+      // <= so that of two pins at the same spot, the one drawn on top wins.
+      if (distance <= best) {
+        best = distance;
+        nearest = pin;
+      }
+    });
+    if (nearest) select(nearest);
+    else setSelected(null);
+  }
 
   function toggle(category: string) {
     setEnabled((prev) => {
@@ -92,7 +150,7 @@ export default function ParksMap({
         })}
       </div>
 
-      <div className="rounded-2xl border p-2">
+      <div ref={mapRef} className="relative rounded-2xl border p-2" onClick={handleMapClick}>
         <ComposableMap projection="geoAlbersUsa" className="w-full h-auto">
           <Geographies geography={statesTopo as unknown as string}>
             {({ geographies }) =>
@@ -103,28 +161,77 @@ export default function ParksMap({
                   fill="#f3f4f6"
                   stroke="#d1d5db"
                   strokeWidth={0.5}
+                  // The library makes states focusable, which draws a box
+                  // around a clicked one. They're only a backdrop here.
+                  tabIndex={-1}
+                  className="pointer-events-none outline-none"
                 />
               ))
             }
           </Geographies>
           {visible.map((u) => (
-            <Marker key={u.name} coordinates={[u.lon, u.lat]}>
+            <Marker
+              key={u.name}
+              coordinates={[u.lon, u.lat]}
+              role="button"
+              tabIndex={0}
+              aria-label={`${u.name}, ${u.state}${u.visited ? " (visited)" : ""}`}
+              onFocus={() => setHovered(u.name)}
+              onBlur={() => setHovered(null)}
+              onKeyDown={(e: React.KeyboardEvent<SVGPathElement>) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                e.preventDefault();
+                select(e.currentTarget.querySelector("[data-unit]")!);
+              }}
+              className="cursor-pointer outline-none"
+            >
               <circle
-                r={hovered === u.name ? 5 : 3.5}
+                data-unit={u.name}
+                r={hovered === u.name || popup?.name === u.name ? 5.5 : 3.5}
                 fill={u.visited ? CATEGORY_COLOR[u.category] : "#ffffff"}
                 stroke={CATEGORY_COLOR[u.category]}
                 strokeWidth={1.25}
                 onMouseEnter={() => setHovered(u.name)}
                 onMouseLeave={() => setHovered(null)}
-              >
-                <title>
-                  {u.name} — {u.state}
-                  {u.visited ? " (visited)" : ""}
-                </title>
-              </circle>
+              />
             </Marker>
           ))}
         </ComposableMap>
+
+        {popup && (
+          <div
+            role="status"
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelected(null);
+            }}
+            className="absolute z-10 w-max max-w-[min(16rem,60%)] rounded-xl border bg-white px-3 py-2 text-sm shadow-lg"
+            style={{
+              left: `${selected.x * 100}%`,
+              top: `${selected.y * 100}%`,
+              // Shift sideways with the pin's position so the popup never runs
+              // off the map, and open downward for pins in the top half.
+              transform: `translate(${-selected.x * 100}%, ${
+                selected.y < 0.5 ? "12px" : "calc(-100% - 12px)"
+              })`,
+            }}
+          >
+            <p className="font-medium leading-snug">{popup.name}</p>
+            <p className="mt-0.5 text-xs text-gray-500">{popup.state}</p>
+            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-gray-500">
+              <span
+                className="inline-block h-2 w-2 shrink-0 rounded-full border"
+                style={{
+                  borderColor: CATEGORY_COLOR[popup.category],
+                  backgroundColor: popup.visited ? CATEGORY_COLOR[popup.category] : "white",
+                }}
+              />
+              {popup.visited
+                ? `Visited${popup.dateVisited ? ` ${formatDate(popup.dateVisited)}` : ""}`
+                : "Not visited yet"}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

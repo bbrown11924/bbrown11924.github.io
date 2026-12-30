@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Select from "@/components/Select";
+import { formatDate } from "@/lib/dates";
 
 export type ListedUnit = {
   name: string;
@@ -18,18 +19,6 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "region", label: "Region" },
   { value: "state", label: "State" },
 ];
-
-// Fixed locale: this renders on both server and client, and a visitor's own
-// locale would format dates differently from the prerendered HTML.
-function formatDate(iso?: string) {
-  if (!iso) return null;
-  const [year, month, day] = iso.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
 
 // A unit spanning several states or regions ("Maryland, Virginia") is listed
 // under each of them.
